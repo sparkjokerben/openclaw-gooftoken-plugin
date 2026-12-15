@@ -1,7 +1,7 @@
 {
   "id": "gooftoken",
   "name": "GoofToken",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Experimental GoofToken account device login, API key provisioning, quota, live model catalog and gt-search web search for OpenClaw.",
   "providers": [
     "gooftoken"

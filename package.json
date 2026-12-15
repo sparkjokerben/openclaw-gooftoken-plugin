@@ -1,6 +1,6 @@
 {
   "name": "@gooftoken/openclaw-gooftoken-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Experimental OpenClaw native GoofToken plugin: device login, API key provisioning, quota, live model catalog and web search.",
   "license": "Apache-2.0",
   "repository": {

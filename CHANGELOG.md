@@ -1,0 +1,17 @@
+## 0.1.1 (2026-12-15)
+
+### 🚀 Features
+
+- **publishing:** 新增 Harness 插件公开仓发布工作流 ([aeb4d9ae00](https://github.com/sparkjokerben/gooftoken/commit/aeb4d9ae00))
+- **openclaw:** 新增 GoofToken 原生 provider 与搜索插件 ([0d1b6c3564](https://github.com/sparkjokerben/gooftoken/commit/0d1b6c3564))
+
+### 🩹 Fixes
+
+- **openclaw:** 使用 auth profile 绑定 provider Key ([6850f395f3](https://github.com/sparkjokerben/gooftoken/commit/6850f395f3))
+- **packaging:** 补齐插件公开仓与 npm 发布元数据 ([1068283f25](https://github.com/sparkjokerben/gooftoken/commit/1068283f25))
+- **openclaw:** 使用专用 OIDC 客户端并归类签发格式错误 ([fe76f96399](https://github.com/sparkjokerben/gooftoken/commit/fe76f96399))
+- **openclaw:** 声明构建用 esbuild 依赖 ([fd9ea7a39f](https://github.com/sparkjokerben/gooftoken/commit/fd9ea7a39f))
+
+### ❤️ Thank You
+
+- sparkjokerben
