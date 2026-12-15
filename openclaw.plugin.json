@@ -1,0 +1,106 @@
+{
+  "id": "gooftoken",
+  "name": "GoofToken",
+  "version": "0.1.0",
+  "description": "Experimental GoofToken account device login, API key provisioning, quota, live model catalog and gt-search web search for OpenClaw.",
+  "providers": [
+    "gooftoken"
+  ],
+  "providerNames": {
+    "gooftoken": "GoofToken"
+  },
+  "autoEnableWhenConfiguredProviders": [
+    "gooftoken"
+  ],
+  "setup": {
+    "providers": [
+      {
+        "id": "gooftoken",
+        "authMethods": [
+          "device"
+        ],
+        "envVars": [
+          "GOOFTOKEN_API_KEY"
+        ]
+      }
+    ]
+  },
+  "providerAuthChoices": [
+    {
+      "provider": "gooftoken",
+      "method": "device",
+      "choiceId": "gooftoken-device",
+      "choiceLabel": "GoofToken 账号（设备码登录）",
+      "choiceHint": "浏览器确认设备码，自动签发 AI API Key",
+      "groupId": "gooftoken",
+      "groupLabel": "GoofToken",
+      "groupHint": "账号额度 · 模型网关 · gt-search 网页搜索",
+      "appGuidedAuth": "device-code",
+      "credentialOnly": true,
+      "onboardingScopes": [
+        "text-inference"
+      ]
+    }
+  ],
+  "modelCatalog": {
+    "discovery": {
+      "gooftoken": "refreshable"
+    }
+  },
+  "contracts": {
+    "usageProviders": [
+      "gooftoken"
+    ],
+    "webSearchProviders": [
+      "gooftoken"
+    ]
+  },
+  "cliCommands": [
+    {
+      "name": "gooftoken",
+      "description": "GoofToken account, quota, models, search and setup",
+      "hasSubcommands": true
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "issuerUrl": {
+        "type": "string",
+        "description": "OIDC issuer override (https, or http on loopback only)"
+      },
+      "gatewayUrl": {
+        "type": "string",
+        "description": "GoofToken gateway override (https, or http on loopback only)"
+      },
+      "statePath": {
+        "type": "string",
+        "description": "Override the plugin state file path"
+      },
+      "search": {
+        "type": "boolean",
+        "description": "Select GoofToken as the web search provider during setup"
+      },
+      "webSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": {
+            "type": "string"
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "timeoutSeconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 120
+          }
+        }
+      }
+    }
+  }
+}

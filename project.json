@@ -1,0 +1,30 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "openclaw-gooftoken-plugin",
+  "projectType": "library",
+  "tags": ["type:ts", "scope:plugin"],
+  "targets": {
+    "typecheck": {
+      "command": "pnpm --filter @gooftoken/openclaw-gooftoken-plugin run typecheck"
+    },
+    "test": {
+      "command": "pnpm --filter @gooftoken/openclaw-gooftoken-plugin run test"
+    },
+    "lint": {
+      "command": "pnpm --filter @gooftoken/openclaw-gooftoken-plugin run lint"
+    },
+    "build": {
+      "command": "pnpm --filter @gooftoken/openclaw-gooftoken-plugin run build",
+      "outputs": ["{projectRoot}/dist"],
+      "inputs": ["production", "tsShared"]
+    },
+    "verify": {
+      "dependsOn": ["typecheck", "test", "build"]
+    }
+  },
+  "release": {
+    "version": {
+      "versionActions": "./tools/release/version-actions.cjs"
+    }
+  }
+}

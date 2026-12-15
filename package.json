@@ -1,0 +1,64 @@
+{
+  "name": "@gooftoken/openclaw-gooftoken-plugin",
+  "version": "0.1.0",
+  "description": "Experimental OpenClaw native GoofToken plugin: device login, API key provisioning, quota, live model catalog and web search.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparkjokerben/openclaw-gooftoken-plugin.git"
+  },
+  "homepage": "https://github.com/sparkjokerben/openclaw-gooftoken-plugin#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./openclaw.plugin.json": "./openclaw.plugin.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "gooftoken",
+    "oidc",
+    "device-code",
+    "web-search"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "providers": [
+      "gooftoken"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.11",
+      "minGatewayVersion": "2026.12.11"
+    },
+    "build": {
+      "openclawVersion": "2026.12.11",
+      "pluginSdkVersion": "2026.12.11"
+    }
+  },
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0",
+    "esbuild": "^0.28.2"
+  }
+}
