@@ -109,8 +109,10 @@ async function fetchGatewayModels(gatewayBaseUrl, apiKey, options = {}) {
     seen.add(id);
     const capabilities = isDict5(row.capabilities) ? row.capabilities : void 0;
     const modalities = isDict5(row.modalities) ? row.modalities : void 0;
+    const rawModelType = readString5(row.model_type);
     out2.push({
       id,
+      modelType: MODEL_TYPES.find((modelType) => modelType === rawModelType),
       baseModel: readString5(row.base_model) ?? readString5(row.baseModel) ?? id,
       grade: readNumber2(row.grade) ?? 0,
       gradeSuffix: readString5(row.grade_suffix) ?? readString5(row.gradeSuffix) ?? "",
@@ -233,10 +235,11 @@ function modelContextWindow(model) {
 function modelMaxOutputTokens(model) {
   return model.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS;
 }
-var MODEL_FAMILIES, FALLBACK_REASONING, DEFAULT_CONTEXT_WINDOW, DEFAULT_MAX_OUTPUT_TOKENS;
+var MODEL_TYPES, MODEL_FAMILIES, FALLBACK_REASONING, DEFAULT_CONTEXT_WINDOW, DEFAULT_MAX_OUTPUT_TOKENS;
 var init_models = __esm({
   "../gooftoken-harness-core/src/models.ts"() {
     "use strict";
+    MODEL_TYPES = ["text", "image", "video", "decision", "embedding"];
     MODEL_FAMILIES = [
       { prefixes: ["claude"], reasoning: ["low", "medium", "high", "xhigh", "max"], protocol: "anthropic-messages" },
       { prefixes: ["deepseek"], reasoning: ["low", "high", "max"], protocol: "openai-completions" },
@@ -1658,7 +1661,7 @@ var PLUGIN_ID = "gooftoken";
 var PROVIDER_ID = "gooftoken";
 var WEB_SEARCH_PROVIDER_ID = "gooftoken";
 var HARNESS_ID = "openclaw-gooftoken-plugin";
-var PLUGIN_VERSION = "0.1.2";
+var PLUGIN_VERSION = "0.1.3";
 var DISPLAY_NAME = "GoofToken";
 var API_KEY_ENV = "GOOFTOKEN_API_KEY";
 var AUTH_PROFILE_ID = "gooftoken:default";
