@@ -76,7 +76,6 @@ function waitFor(ms: number, signal: AbortSignal | undefined, sleep?: (ms: numbe
   })
 }
 
-/** RFC 8628 device authorization polling with cancellation and bounded transient retries. */
 export async function runDeviceFlow(service: GoofTokenService, ui: AuthUi): Promise<Grant> {
   const signal = ui.signal
   const now = ui.now ?? Date.now

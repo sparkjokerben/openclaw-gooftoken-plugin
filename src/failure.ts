@@ -10,10 +10,6 @@ function boundedDetail(text: string | undefined): string | undefined {
   return trimmed.length > MAX_DETAIL_CHARS ? `${trimmed.slice(0, MAX_DETAIL_CHARS - 1)}…` : trimmed
 }
 
-/**
- * Shape-compatible `ProviderAuthFailure`: core reads `name`, `reason`, `providerDetail`
- * and `retryAfterMs` by shape, so this works without pinning a runtime SDK import.
- */
 export class GoofTokenAuthFailure extends Error {
   override readonly name = 'ProviderAuthFailure'
   readonly reason: ProviderAuthFailureReason

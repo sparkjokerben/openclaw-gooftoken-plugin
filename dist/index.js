@@ -60,7 +60,6 @@ var init_errors = __esm({
     GoofTokenError = class extends Error {
       code;
       status;
-      /** OAuth/OIDC protocol error code such as `authorization_pending` or `invalid_grant`. */
       oauthError;
       constructor(code, message, options = {}) {
         super(message, options.cause === void 0 ? void 0 : { cause: options.cause });
@@ -1240,7 +1239,6 @@ var GoofTokenService = class {
     this.log.info(`GoofToken \u8BBE\u5907\u6388\u6743\u9875\uFF1A${pending.authorizationUrl}\uFF08\u9A8C\u8BC1\u7801 ${pending.userCode}\uFF09`);
     return challengeOf({ version: 1, pendingLogin: pending });
   }
-  /** One polling attempt; safe to call repeatedly from an agent or status loop. */
   async pollLogin() {
     const state = await this.store.read();
     const pending = state.pendingLogin;
@@ -1327,7 +1325,6 @@ var GoofTokenService = class {
     this.log.info("GoofToken OIDC \u767B\u5F55\u6210\u529F");
     return { status: "authorized", grant, account };
   }
-  /** Wait for device authorization; useful for CLI and interactive commands. */
   async waitForLogin(options = {}) {
     const state = await this.store.read();
     if (state.pendingLogin && state.pendingLogin.expiresAt > this.now()) {
@@ -1367,7 +1364,6 @@ var GoofTokenService = class {
     }
     throw new GoofTokenError("LOGIN_EXPIRED", "\u767B\u5F55\u8D85\u65F6\uFF1A\u77ED\u7801\u5DF2\u8FC7\u671F\u6216\u7F51\u7EDC\u4E2D\u65AD\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002");
   }
-  /** Device-code request can be retried safely: no code has been issued yet. */
   async startDeviceWithRetry() {
     let lastError;
     for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -1389,7 +1385,6 @@ var GoofTokenService = class {
     delete next.pendingLogin;
     await this.store.write(next);
   }
-  /** Resolve a usable grant, refreshing it shortly before expiry. */
   async ensureGrant() {
     const state = await this.store.read();
     const grant = state.grant;
@@ -1423,7 +1418,6 @@ var GoofTokenService = class {
     this.log.debug("GoofToken access token \u5DF2\u5237\u65B0");
     return next;
   }
-  /** Force a refresh even when the access token has not reached the expiry margin. */
   async refreshGrantNow() {
     const state = await this.store.read();
     const grant = state.grant;
@@ -1445,7 +1439,6 @@ var GoofTokenService = class {
     await this.store.write({ ...state, grant: next });
     return next;
   }
-  /** Manual key path used when the server does not expose provisioning. */
   async setManualCredential(apiKey, gatewayBaseUrl) {
     const key = apiKey.trim();
     if (!key) throw new GoofTokenError("SETUP_INVALID", "API Key \u4E0D\u80FD\u4E3A\u7A7A\u3002");
@@ -1468,10 +1461,6 @@ var GoofTokenService = class {
     this.invalidateCaches();
     return { key, gatewayBaseUrl: gateway, source: "manual", account: (await this.store.read()).account };
   }
-  /**
-   * Ensure a provisioned (or manual) key exists and return it.
-   * Auto provisioning is idempotent on the server and reuses the user's key.
-   */
   async ensureCredentials() {
     const state = await this.store.read();
     if (state.credential?.value) {
@@ -1575,7 +1564,6 @@ var GoofTokenService = class {
     this.usageCache = { usage, at: this.now() };
     return usage;
   }
-  /** Catalog + a valid model selection, provisioning credentials when needed. */
   async setupSnapshot(ids, preferred = "") {
     const credentials = await this.ensureCredentials();
     const catalog = await this.models();
@@ -1638,7 +1626,6 @@ var GoofTokenService = class {
     await this.store.clear();
     this.invalidateCaches();
   }
-  /** Drop process-local caches after login, logout or credential changes. */
   invalidateCaches() {
     this.modelsCache = null;
     this.usageCache = null;
@@ -1661,7 +1648,7 @@ var PLUGIN_ID = "gooftoken";
 var PROVIDER_ID = "gooftoken";
 var WEB_SEARCH_PROVIDER_ID = "gooftoken";
 var HARNESS_ID = "openclaw-gooftoken-plugin";
-var PLUGIN_VERSION = "0.1.4";
+var PLUGIN_VERSION = "0.1.5";
 var DISPLAY_NAME = "GoofToken";
 var API_KEY_ENV = "GOOFTOKEN_API_KEY";
 var AUTH_PROFILE_ID = "gooftoken:default";

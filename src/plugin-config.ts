@@ -57,7 +57,6 @@ export function pluginConfigFromApi(api: { pluginConfig?: Record<string, unknown
   return parsePluginConfig(api.pluginConfig)
 }
 
-/** Normalize a gateway origin; the core appends `/v1/...` itself. */
 export function normalizeGatewayBaseUrl(raw: string): string {
   return raw.trim().replace(/\/+$/, '').replace(/\/v1$/i, '').replace(/\/+$/, '')
 }

@@ -57,9 +57,7 @@ export interface ConfigPatchInput {
   gatewayBaseUrl: string
   catalog?: readonly GatewayModel[]
   selection?: ModelSelection
-  /** Select GoofToken as `tools.web.search.provider`. */
   search: boolean
-  /** Save credentials only: skip agent default model and search selection. */
   connectionOnly?: boolean
 }
 
@@ -76,7 +74,6 @@ export function buildConfigPatch(input: ConfigPatchInput): ProviderAuthConfigPat
   if (input.connectionOnly) return patch
   const defaultModel = input.selection?.defaultModel?.trim()
   if (defaultModel) {
-    // Preserve any fallback chain the user already configured.
     patch.agents = { defaults: { model: { primary: openClawModelRef(defaultModel) } } }
   }
   if (input.search) {
@@ -115,7 +112,6 @@ export interface CatalogResolution {
   state?: StoredState
 }
 
-/** Prefer the host-resolved auth profile key, then env, then the plugin's own state. */
 export async function resolveCatalogAuth(
   config: GoofTokenPluginConfig,
   service: GoofTokenService,

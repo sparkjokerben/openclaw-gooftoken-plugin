@@ -26,7 +26,6 @@ function mergeInto(target: Record<string, unknown>, patch: Record<string, unknow
   }
 }
 
-/** Merge a GoofToken config patch into a mutable OpenClaw config draft (objects merge, arrays replace). */
 export function applyConfigPatch<T extends OpenClawConfig>(draft: T, patch: ProviderAuthConfigPatch): T {
   mergeInto(draft, patch)
   return draft

@@ -1,4 +1,3 @@
-/** Minimal local copy of the OpenClaw 2026.12.11 plugin SDK surface used by this package. */
 import type { ConfigOverrides, Logger, GoofTokenService } from '../../gooftoken-harness-core/src/index.js'
 
 export interface PluginLogger {

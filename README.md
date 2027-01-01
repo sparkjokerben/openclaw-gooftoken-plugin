@@ -121,12 +121,12 @@ openclaw gooftoken setup [--models id1,id2] [--default id] [--search true|false]
 
 ## 限制与版本说明
 
-- 实验性支持（Experimental）：仅针对 OpenClaw `2026.12.11` 校验过的插件 API，已在真实宿主完成加载、设备登录、auth profile、Gateway、额度、模型目录与搜索的本地 mock 验证；真实生产网关端到端未执行，可能随 OpenClaw 版本变化。`models.providers.gooftoken.apiKey` 绑定 `gooftoken:default` auth profile，请勿改成未注入的 `${GOOFTOKEN_API_KEY}` 占位符。
+- 仅针对 OpenClaw `2026.12.11` 校验过的插件 API，能力可能随版本变化。真实生产网关端到端未执行。`models.providers.gooftoken.apiKey` 绑定 `gooftoken:default` auth profile，请勿改成未注入的 `${GOOFTOKEN_API_KEY}` 占位符。
 - `catalog.liveModelDiscovery` 在该版本 SDK 的 `ProviderPluginCatalog` 类型声明中缺失（运行时仅 `provider-entry` 辅助函数识别）；本插件同时在自己的 `catalog.run` 内直接请求 `/v1/models`，并声明清单 `modelCatalog.discovery: "refreshable"`。
 - 设备登录只维护一个 `gooftoken:default` profile；多账号切换需使用 OpenClaw 自身 auth profile 机制。
 - Provider 未发出 API Key 时服务端 provision 不可用（HTTP 404）会登录失败并提示服务端未启用一键配置。
 - 搜索依赖网关 `gt-search` 与 `web_search_20250305` 支持；非流式请求，仅返回网页结果块。
-- 本包不注册 `registerTool`、gateway method、HTTP route，也不含任何远控/中继功能。
+- 本包不注册 `registerTool`、gateway method 或 HTTP route。
 
 ## 开发与验证
 
