@@ -40,8 +40,8 @@ describe('device login flow', () => {
       },
     })
     expect(grant.accessToken).toBe('at-1')
-    expect(shown).toEqual([{ url: 'https://www.gooftoken.cloud/oidc/device?user_code=ABCD-EFGH', code: 'ABCD-EFGH' }])
-    expect(opened).toEqual(['https://www.gooftoken.cloud/oidc/device?user_code=ABCD-EFGH'])
+    expect(shown).toEqual([{ url: 'https://www.gooftoken.com/oidc/device?user_code=ABCD-EFGH', code: 'ABCD-EFGH' }])
+    expect(opened).toEqual(['https://www.gooftoken.com/oidc/device?user_code=ABCD-EFGH'])
     const state = await service.getState()
     expect(state.account?.email).toBe('user@example.com')
     expect(state.pendingLogin).toBeUndefined()
@@ -182,7 +182,7 @@ describe('performProviderAuth', () => {
     expect(JSON.stringify(result.notes ?? [])).not.toContain('sk-test')
     expect(result.notes?.some(note => note.includes('user@example.com'))).toBe(true)
     expect(ctx.notes[0]).toContain('ABCD-EFGH')
-    expect(ctx.notes[0]).toContain('https://www.gooftoken.cloud/oidc/device')
+    expect(ctx.notes[0]).toContain('https://www.gooftoken.com/oidc/device')
   })
 
   it('skips default model and search selection for credential-only sign-in', async () => {
@@ -227,13 +227,13 @@ describe('performProviderAuth', () => {
     })
     const ui = createProviderAuthUi(ctx)
     await ui.showChallenge({
-      authorizationUrl: 'https://www.gooftoken.cloud/oidc/device?user_code=ABCD',
+      authorizationUrl: 'https://www.gooftoken.com/oidc/device?user_code=ABCD',
       userCode: 'ABCD',
       expiresAt: Date.now() + 60_000,
       intervalMs: 5_000,
     })
-    await ui.openUrl?.('https://www.gooftoken.cloud/oidc/device?user_code=ABCD')
+    await ui.openUrl?.('https://www.gooftoken.com/oidc/device?user_code=ABCD')
     expect(seen[0]).toContain('ABCD')
-    expect(seen[1]).toBe('open:https://www.gooftoken.cloud/oidc/device?user_code=ABCD')
+    expect(seen[1]).toBe('open:https://www.gooftoken.com/oidc/device?user_code=ABCD')
   })
 })

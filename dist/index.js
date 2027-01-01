@@ -21,8 +21,8 @@ var GOOFTOKEN_ISSUER, GOOFTOKEN_GATEWAY, GOOFTOKEN_SEARCH_MODEL, GOOFTOKEN_API_K
 var init_constants = __esm({
   "../gooftoken-harness-core/src/constants.ts"() {
     "use strict";
-    GOOFTOKEN_ISSUER = "https://www.gooftoken.cloud";
-    GOOFTOKEN_GATEWAY = "https://code.gooftoken.cloud";
+    GOOFTOKEN_ISSUER = "https://www.gooftoken.com";
+    GOOFTOKEN_GATEWAY = "https://code.gooftoken.com";
     GOOFTOKEN_SEARCH_MODEL = "gt-search";
     GOOFTOKEN_API_KEY_NAME = "dsh-gooftoken-plugin";
     HARNESS_CLIENT_IDS = {
@@ -1648,7 +1648,7 @@ var PLUGIN_ID = "gooftoken";
 var PROVIDER_ID = "gooftoken";
 var WEB_SEARCH_PROVIDER_ID = "gooftoken";
 var HARNESS_ID = "openclaw-gooftoken-plugin";
-var PLUGIN_VERSION = "0.1.5";
+var PLUGIN_VERSION = "0.1.6";
 var DISPLAY_NAME = "GoofToken";
 var API_KEY_ENV = "GOOFTOKEN_API_KEY";
 var AUTH_PROFILE_ID = "gooftoken:default";
@@ -2556,8 +2556,8 @@ function createGoofTokenWebSearchProvider(config, service, deps = {}) {
     credentialLabel: "GoofToken API Key",
     envVars: [API_KEY_ENV],
     placeholder: "sk-...",
-    signupUrl: "https://www.gooftoken.cloud",
-    docsUrl: "https://www.gooftoken.cloud",
+    signupUrl: "https://www.gooftoken.com",
+    docsUrl: "https://www.gooftoken.com",
     autoDetectOrder: 60,
     authProviderId: PROVIDER_ID,
     credentialPath: "plugins.entries.gooftoken.config.webSearch.apiKey",

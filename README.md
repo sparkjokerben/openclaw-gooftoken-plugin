@@ -10,7 +10,7 @@
 
 - OpenClaw `>= 2026.12.11`（插件 API 仍为 experimental，请固定版本并回归测试）
 - Node.js `>= 22`
-- 可访问 GoofToken OIDC issuer（默认 `https://www.gooftoken.cloud`）和网关（默认 `https://code.gooftoken.cloud`）
+- 可访问 GoofToken OIDC issuer（默认 `https://www.gooftoken.com`）和网关（默认 `https://code.gooftoken.com`）
 
 ## 构建、安装与启用
 
@@ -60,7 +60,7 @@ openclaw models auth login --provider gooftoken --method device
     mode: "merge",
     providers: {
       gooftoken: {
-        baseUrl: "https://code.gooftoken.cloud/v1",
+        baseUrl: "https://code.gooftoken.com/v1",
         api: "openai-completions",
         apiKey: "gooftoken:default",
         models: [{ id: "deepseek-v4-pro-standard", name: "DeepSeek V4 Pro Standard" }]
